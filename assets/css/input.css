@@ -147,3 +147,6 @@ html[data-icons="plain"] .ico-tile { background: transparent !important; box-sha
   .tl-next .tl-dot::after, .dl-next .dl-node::after, .dl-track::after { animation: none !important; }
   .dl-fill { transition: none !important; }
 }
+
+/* ---- نصوص منسّقة (Justify) في كل صفحات الموقع، مع استثناء المحتوى المتوسَّط والجداول الزمنية ---- */
+.spa-view :where(p, li, dd):where(:not(.text-center, .text-center *, .text-end, .text-start, .tl *, .dl *, .ann-slides *, nav *)) { text-align: justify; text-justify: inter-word; hyphens: manual; }

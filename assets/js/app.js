@@ -100,8 +100,9 @@
   const SPK_GRAD = ['from-primary to-blue-500', 'from-accent to-yellow-400', 'from-secondary to-green-400'];
   const STAT_BG = ['bg-[#f0f2fb] border-blue-50', 'bg-[#f0f2fb] border-blue-50', 'bg-[#f0fbfb] border-cyan-50', 'bg-[#eaf1fb] border-blue-100', 'bg-[#bbedef] border-cyan-100', 'bg-[#f0f2fb] border-blue-50'];
   const COM_COLOR = {
-    accent: {bar: 'bg-accent', text: 'text-accent', soft: 'bg-accent/10', ring: 'border-accent/20', star: 'text-accent/5'},
-    blue: {bar: 'bg-blue-500', text: 'text-blue-500', soft: 'bg-blue-500/10', ring: 'border-blue-500/20', star: 'text-blue-500/5'},
+    accent: {bar: 'bg-accent', text: 'text-accent', soft: 'bg-accent/10', ring: 'border-accent/20', star: 'text-accent/5', border: 'border-accent/50', grad: 'from-accent/20 via-accent/5'},
+    green: {bar: 'bg-secondary', text: 'text-secondary', soft: 'bg-secondary/10', ring: 'border-secondary/20', star: 'text-secondary/5', border: 'border-secondary/50', grad: 'from-secondary/20 via-secondary/5'},
+    blue: {bar: 'bg-blue-500', text: 'text-blue-500', soft: 'bg-blue-500/10', ring: 'border-blue-500/20', star: 'text-blue-500/5', border: 'border-blue-500/50', grad: 'from-blue-500/20 via-blue-500/5'},
   };
   const SOCIAL = [
     ['facebookUrl', 'fa-facebook-f', 'hover:bg-blue-600', 'Facebook'],
@@ -456,7 +457,7 @@
 
   // ---------- صفحة: حول المؤتمر ----------
   const paras = (txt, cls) => String(txt || '').split(/\n+/).map((p) => p.trim()).filter(Boolean).map((p) => `<p class="${cls}">${esc(p)}</p>`).join('');
-  const secHead = (kicker, title) => `<div class="mb-8"><span class="text-accent font-bold text-sm">${esc(kicker)}</span><h3 class="text-3xl md:text-4xl font-black text-primary mt-1 leading-tight">${esc(title)}</h3><div class="w-16 h-1 bg-accent mt-4 rounded-full"></div></div>`;
+  const secHead = (kicker, title) => `<div class="mb-8"><h3 class="text-3xl md:text-4xl font-black text-primary leading-tight">${esc(title)}</h3><div class="w-16 h-1 bg-accent mt-4 rounded-full"></div></div>`;
   const CARD = 'rise bg-white rounded-3xl p-8 md:p-12 border border-gray-100 shadow-sm';
 
   function renderAbout() {
@@ -468,7 +469,7 @@
     const out = [];
     if (intro || eds.length) out.push(`<section class="rise relative overflow-hidden rounded-3xl bg-gradient-to-br from-primary to-secondary text-white p-8 md:p-14 shadow-lg"><div class="absolute top-0 inset-x-0 h-1.5 bg-accent"></div>
       <div class="relative z-10 grid grid-cols-1 ${eds.length ? 'lg:grid-cols-5' : ''} gap-10 items-start">
-        <div class="${eds.length ? 'lg:col-span-3' : ''}"><span class="text-accent font-bold text-sm">${L('تعرّف علينا', 'Get to know us')}</span><h3 class="text-3xl md:text-5xl font-black mt-1 mb-3 leading-tight">${L('نبذة عن المؤتمر', 'About the Conference')}</h3><div class="w-16 h-1 bg-accent mb-7 rounded-full"></div>
+        <div class="${eds.length ? 'lg:col-span-3' : ''}"><h3 class="text-3xl md:text-5xl font-black mt-1 mb-3 leading-tight">${L('نبذة عن المؤتمر', 'About the Conference')}</h3><div class="w-16 h-1 bg-accent mb-7 rounded-full"></div>
           <div class="space-y-5">${paras(intro, 'text-white/90 leading-loose text-lg text-justify-custom')}</div>
           ${callPdf ? `<a href="${esc(callPdf)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 mt-7 bg-accent hover:bg-white text-primary font-black py-3.5 px-8 rounded-xl transition-colors"><i class="fas fa-file-pdf" aria-hidden="true"></i> ${L('تحميل إعلان المؤتمر (PDF)', 'Download the Call for Papers (PDF)')}</a>` : ''}</div>
         ${eds.length ? `<div class="lg:col-span-2 space-y-4">${eds.map((r) => `<div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl p-5 hover:bg-white/15 transition-colors"><div class="flex items-center gap-3 mb-2"><span class="bg-accent text-primary font-black text-xs px-3 py-1 rounded-full" dir="ltr">${esc(r.year)}</span><span class="font-black">${esc(t(r, 'label'))}</span></div><p class="text-white/80 text-sm leading-relaxed">${esc(t(r, 'topic'))}</p></div>`).join('')}</div>` : ''}</div></section>`);
@@ -480,14 +481,14 @@
       ${pim ? `<img src="${esc(pim)}" alt="" class="w-full h-[320px] object-cover rounded-2xl border border-gray-100 mt-8">` : ''}</section>`);
     }
     if (q) out.push(`<section class="bg-primary text-white rounded-3xl p-8 md:p-14 relative overflow-hidden"><div class="absolute top-0 inset-x-0 h-1.5 bg-accent"></div>
-      <div class="max-w-4xl mx-auto text-center"><span class="text-accent font-bold text-sm">${L('السؤال المحوري', 'The Central Research Question')}</span><h3 class="text-3xl md:text-4xl font-black mt-1 mb-6">${L('إشكالية المؤتمر', 'Conference Problem Statement')}</h3>
+      <div class="max-w-4xl mx-auto text-center"><h3 class="text-3xl md:text-4xl font-black mt-1 mb-6">${L('إشكالية المؤتمر', 'Conference Problem Statement')}</h3>
       ${pi ? `<p class="text-gray-300 leading-relaxed text-lg mb-6">${esc(pi)}</p>` : ''}<p class="text-2xl md:text-3xl font-black leading-relaxed">${esc(q)}</p></div></section>`);
     if (objs.length) {
       out.push(`<section class="${CARD}">${secHead(L('ما نسعى إليه', 'What we aim for'), L('أهداف المؤتمر', 'Conference Objectives'))}
       <ul class="grid grid-cols-1 md:grid-cols-2 gap-5">${objs.map((o, i) => `<li class="rise lively group flex gap-4 p-6 rounded-2xl bg-bgLight border border-gray-100 rtl:border-r-4 ltr:border-l-4 border-r-accent hover:-translate-y-1 hover:shadow-md transition-all ${i === objs.length - 1 && objs.length % 2 ? 'md:col-span-2' : ''}"><span class="mt-2 w-2.5 h-2.5 rotate-45 bg-accent shrink-0 group-hover:scale-125 transition-transform" aria-hidden="true"></span><div>${t(o, 'title') ? `<h4 class="font-black text-primary mb-1">${esc(t(o, 'title'))}</h4>` : ''}<p class="text-gray-600 leading-relaxed">${esc(t(o, 'text'))}</p></div></li>`).join('')}</ul></section>`); }
     if (aud.length) {
       out.push(`<section class="rise relative overflow-hidden rounded-3xl bg-primary text-white p-8 md:p-12"><div class="absolute top-0 inset-x-0 h-1.5 bg-accent"></div>
-      <div class="mb-8 text-center"><span class="text-accent font-bold text-sm">${L('من نخاطب', 'Who we address')}</span><h3 class="text-3xl md:text-4xl font-black mt-1">${L('الفئات المعنية بالمؤتمر', 'Who Should Participate')}</h3><div class="w-16 h-1 bg-accent mt-4 mx-auto rounded-full"></div></div>
+      <div class="mb-8 text-center"><h3 class="text-3xl md:text-4xl font-black mt-1">${L('الفئات المعنية بالمؤتمر', 'Who Should Participate')}</h3><div class="w-16 h-1 bg-accent mt-4 mx-auto rounded-full"></div></div>
       <ul class="grid grid-cols-2 ${({1: 'lg:grid-cols-1', 2: 'lg:grid-cols-2', 3: 'lg:grid-cols-3'})[aud.length] || 'lg:grid-cols-4'} gap-5">${aud.map((x, i) => `<li class="rise lively bg-white/10 border border-white/15 rounded-2xl p-7 text-center hover:bg-white/15 hover:-translate-y-1 transition-all"><span class="block w-10 h-1 bg-accent rounded-full mx-auto mb-5" aria-hidden="true"></span><p class="font-black leading-relaxed">${esc(t(x, 'text'))}</p></li>`).join('')}</ul></section>`); }
     root.innerHTML = out.length ? out.join('') : emptyBox(EMPTY());
   }
@@ -519,7 +520,7 @@
     const root = byId('history-root'); if (!root) return;
     const eds = arr('editions');
     root.innerHTML = `<div class="max-w-5xl mx-auto">
-      <div class="mb-10"><span class="text-accent font-bold text-sm">${L('الأرشيف', 'Archive')}</span>
+      <div class="mb-10">
         <h3 class="text-3xl md:text-5xl font-black text-primary mt-1">${L('الطبعات السابقة للمؤتمر', 'Previous Editions')}</h3>
         <div class="w-16 h-1 bg-accent mt-4 rounded-full"></div>
         <p class="text-gray-600 text-lg mt-5 max-w-3xl leading-relaxed">${L('محطات المؤتمر السابقة وما حققته من إسهامات علمية وتوصيات.', 'Milestones of past editions, with their scientific contributions and recommendations.')}</p></div>
@@ -582,11 +583,11 @@
     cnt('high', hi.length);
     if (hc) hc.innerHTML = hi.length ? `<div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">${hi.map((m) => {
       const inst = t(m, 'institution'), role = t(m, 'role');
-      return `<div class="rise group relative bg-gradient-to-b from-accent/10 to-white rounded-3xl border border-accent/30 shadow-xl p-8 pt-10 text-center overflow-hidden hover:-translate-y-1 hover:shadow-2xl transition-all duration-300">
-        <div class="absolute top-0 inset-x-0 h-1.5 bg-accent"></div>
-        <i class="ico-decor fas fa-star absolute -bottom-6 rtl:-left-6 ltr:-right-6 text-accent/5 text-[9rem] rotate-12" aria-hidden="true"></i>
-        ${avatarHalo(m, 'w-36 h-36', 'border-4 border-white shadow-lg', '-inset-2 rounded-full bg-accent/15 group-hover:bg-accent/25 transition', 'mb-5')}
-        ${role ? `<div><span class="inline-block bg-accent text-white font-black px-4 py-1.5 rounded-full text-sm">${esc(role)}</span></div>` : ''}
+      return `<div class="rise group relative bg-gradient-to-b from-primary/10 to-white rounded-3xl border border-primary/25 shadow-xl p-8 pt-10 text-center overflow-hidden hover:-translate-y-1 hover:shadow-2xl transition-all duration-300">
+        <div class="absolute top-0 inset-x-0 h-1.5 bg-primary"></div>
+        <i class="ico-decor fas fa-star absolute -bottom-6 rtl:-left-6 ltr:-right-6 text-primary/5 text-[9rem] rotate-12" aria-hidden="true"></i>
+        ${avatarHalo(m, 'w-36 h-36', 'border-4 border-white shadow-lg', '-inset-2 rounded-full bg-primary/15 group-hover:bg-primary/25 transition', 'mb-5')}
+        ${role ? `<div><span class="inline-block bg-primary text-white font-black px-4 py-1.5 rounded-full text-sm">${esc(role)}</span></div>` : ''}
         <h4 class="text-xl md:text-2xl font-black text-primary mt-3 mb-2 leading-snug relative">${esc(personName(m))}</h4>
         ${inst ? `<p class="text-gray-500 text-sm font-bold relative"><i class="fas fa-university text-gray-300" aria-hidden="true"></i> ${esc(inst)}</p>` : ''}</div>`;
     }).join('')}</div>` : `<div class="text-gray-400 font-bold py-5">${L('لا يوجد أعضاء مضافين حالياً.', 'No members added yet.')}</div>`;
@@ -602,7 +603,7 @@
       // بطاقة الرئيس: أكبر وأبرز من باقي الأعضاء
       const presHtml = pres ? (() => {
         const inst = t(pres, 'institution'), role = t(pres, 'role');
-        return `<div class="col-span-full mb-6"><div class="rise group relative max-w-2xl mx-auto rounded-3xl border-2 border-accent/50 bg-gradient-to-b from-accent/20 via-accent/5 to-white p-8 md:p-10 text-center shadow-2xl overflow-hidden hover:shadow-2xl transition-all duration-300">
+        return `<div class="col-span-full mb-6"><div class="rise group relative max-w-2xl mx-auto rounded-3xl border-2 ${c.border} bg-gradient-to-b ${c.grad} to-white p-8 md:p-10 text-center shadow-2xl overflow-hidden hover:shadow-2xl transition-all duration-300">
           <div class="absolute top-0 inset-x-0 h-2 ${c.bar}"></div>
           <i class="ico-decor fas fa-star ${c.star} absolute -bottom-8 rtl:-left-8 ltr:-right-8 text-[11rem] rotate-12" aria-hidden="true"></i>
           ${avatarHalo(pres, 'w-36 h-36', 'border-4 border-white shadow-xl', '-inset-3 rounded-full ' + c.soft + ' group-hover:scale-105 transition-transform duration-500', 'mb-5')}
@@ -620,7 +621,7 @@
             ${inst ? `<span class="text-xs text-gray-500 font-bold block mt-1">${esc(inst)}</span>` : ''}</div></div>`;
       }).join('') + `<div data-com-empty class="hidden col-span-full text-center text-gray-400 font-bold py-8">${L('لا توجد نتائج مطابقة.', 'No matching members.')}</div>`;
     };
-    grid('scientific', 'accent', 'scientific-members');
+    grid('scientific', 'green', 'scientific-members');
     grid('organizing', 'blue', 'organizing-members');
   }
 
@@ -803,7 +804,7 @@
         ${list(sub.guidelines || [])}
         ${tpls.length ? `<div class="flex flex-wrap gap-4 mt-8">${tpls.map(([u, lb]) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer" download class="inline-flex items-center gap-2 bg-primary hover:bg-secondary text-white font-black py-3.5 px-7 rounded-xl transition-colors"><i class="fas fa-file-word" aria-hidden="true"></i> ${lb}</a>`).join('')}</div>` : ''}</section>
       <section id="sub-dates" class="rise bg-primary text-white rounded-3xl p-8 md:p-12 shadow-sm scroll-mt-24 relative overflow-hidden"><div class="absolute top-0 inset-x-0 h-1.5 bg-accent"></div>
-        <div class="mb-10 text-center"><span class="text-accent font-bold text-sm">${L('سجّلها في أجندتك', 'Mark your calendar')}</span><h3 class="text-3xl md:text-4xl font-black mt-1 leading-tight">${L('تواريخ مهمة', 'Important Dates')}</h3><div class="w-16 h-1 bg-accent mt-4 mx-auto rounded-full"></div></div>
+        <div class="mb-10 text-center"><h3 class="text-3xl md:text-4xl font-black mt-1 leading-tight">${L('تواريخ مهمة', 'Important Dates')}</h3><div class="w-16 h-1 bg-accent mt-4 mx-auto rounded-full"></div></div>
         ${dates.length ? tlVertical(dates) : emptyBox(EMPTY())}
         ${dnote ? `<p class="tl-note"><i class="fas fa-exclamation-circle text-accent mt-1" aria-hidden="true"></i><span>${esc(dnote)}</span></p>` : ''}</section>
       ${(pintro || ben.length || pub.length) ? `<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
