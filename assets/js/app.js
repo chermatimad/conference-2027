@@ -100,9 +100,9 @@
   const SPK_GRAD = ['from-primary to-blue-500', 'from-accent to-yellow-400', 'from-secondary to-green-400'];
   const STAT_BG = ['bg-[#f0f2fb] border-blue-50', 'bg-[#f0f2fb] border-blue-50', 'bg-[#f0fbfb] border-cyan-50', 'bg-[#eaf1fb] border-blue-100', 'bg-[#bbedef] border-cyan-100', 'bg-[#f0f2fb] border-blue-50'];
   const COM_COLOR = {
-    accent: {bar: 'bg-accent', text: 'text-accent', soft: 'bg-accent/10', ring: 'border-accent/20', star: 'text-accent/5', border: 'border-accent/50', grad: 'from-accent/20 via-accent/5'},
-    mid: {bar: 'bg-blue-700', text: 'text-blue-700', soft: 'bg-blue-700/10', ring: 'border-blue-700/20', star: 'text-blue-700/5', border: 'border-blue-700/50', grad: 'from-blue-700/20 via-blue-700/5'},
-    blue: {bar: 'bg-blue-500', text: 'text-blue-500', soft: 'bg-blue-500/10', ring: 'border-blue-500/20', star: 'text-blue-500/5', border: 'border-blue-500/50', grad: 'from-blue-500/20 via-blue-500/5'},
+    accent: {bar: 'bg-accent', text: 'text-accent', soft: 'bg-accent/10', ring: 'border-accent/20', star: 'text-accent/5', border: 'border-accent/50', side: 'border-s-accent', grad: 'from-accent/20 via-accent/5'},
+    mid: {bar: 'bg-blue-700', text: 'text-blue-700', soft: 'bg-blue-700/10', ring: 'border-blue-700/20', star: 'text-blue-700/5', border: 'border-blue-700/50', side: 'border-s-blue-700', grad: 'from-blue-700/20 via-blue-700/5'},
+    blue: {bar: 'bg-blue-500', text: 'text-blue-500', soft: 'bg-blue-500/10', ring: 'border-blue-500/20', star: 'text-blue-500/5', border: 'border-blue-500/50', side: 'border-s-blue-500', grad: 'from-blue-500/20 via-blue-500/5'},
   };
   const SOCIAL = [
     ['facebookUrl', 'fa-facebook-f', 'hover:bg-blue-600', 'Facebook'],
@@ -602,13 +602,11 @@
       // بطاقة الرئيس: أكبر وأبرز من باقي الأعضاء
       const presHtml = pres ? (() => {
         const inst = t(pres, 'institution'), role = t(pres, 'role');
-        return `<div class="col-span-full mb-6"><div class="rise group relative max-w-2xl mx-auto rounded-3xl border-2 ${c.border} bg-gradient-to-b ${c.grad} to-white p-8 md:p-10 text-center shadow-2xl overflow-hidden hover:shadow-2xl transition-all duration-300">
-          <div class="absolute top-0 inset-x-0 h-2 ${c.bar}"></div>
-          <i class="ico-decor fas fa-star ${c.star} absolute -bottom-8 rtl:-left-8 ltr:-right-8 text-[11rem] rotate-12" aria-hidden="true"></i>
-          ${avatarHalo(pres, 'w-36 h-36', 'border-4 border-white shadow-xl', '-inset-3 rounded-full ' + c.soft + ' group-hover:scale-105 transition-transform duration-500', 'mb-5')}
-          <div class="relative">${role ? `<span class="inline-block ${c.bar} text-white text-sm font-black px-5 py-1.5 rounded-full mb-3">${esc(role)}</span>` : ''}
-            <h4 class="text-2xl md:text-3xl font-black text-primary leading-snug">${esc(personName(pres))}</h4>
-            ${inst ? `<p class="text-gray-500 font-bold mt-2"><i class="fas fa-university text-gray-300" aria-hidden="true"></i> ${esc(inst)}</p>` : ''}</div></div></div>`;
+        return `<div class="col-span-full mb-6"><div class="rise bg-white rounded-2xl border border-gray-200 border-s-4 ${c.side} shadow-sm hover:shadow-lg transition-shadow p-6 md:p-8 flex items-center gap-6 max-w-3xl mx-auto">
+          ${avatar(pres, 'w-28 h-28 md:w-32 md:h-32', '', 'border-2 border-gray-200 shadow-sm')}
+          <div class="min-w-0 flex-1 text-start">${role ? `<span class="inline-block ${c.soft} ${c.text} border ${c.ring} font-black text-xs md:text-sm tracking-wide px-4 py-1 rounded-full mb-3">${esc(role)}</span>` : ''}
+            <h4 class="text-xl md:text-2xl font-black text-primary leading-snug">${esc(personName(pres))}</h4>
+            ${inst ? `<p class="${c.text} font-bold mt-2 leading-relaxed">${esc(inst)}</p>` : ''}</div></div></div>`;
       })() : '';
       box.innerHTML = search + presHtml + others.map((m) => {
         const inst = t(m, 'institution'), role = t(m, 'role') || defRole;
