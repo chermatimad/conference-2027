@@ -581,14 +581,14 @@
     // اللجنة العليا: بطاقات كبيرة بارزة
     const hi = all.filter((c) => c.committeeType === 'high'), hc = byId('high-members');
     cnt('high', hi.length);
-    if (hc) hc.innerHTML = hi.length ? `<div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-6xl mx-auto items-stretch">${hi.map((m) => {
+    if (hc) hc.innerHTML = hi.length ? `<div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-7xl mx-auto items-stretch">${hi.map((m) => {
       const inst = t(m, 'institution'), role = t(m, 'role');
-      return `<div class="rise bg-white rounded-2xl border border-gray-200 border-s-4 border-s-primary shadow-sm hover:shadow-lg transition-shadow p-6 md:p-8 flex items-center gap-6">
-        ${avatar(m, 'w-28 h-28 md:w-32 md:h-32', '', 'border-2 border-gray-200 shadow-sm')}
+      return `<div class="rise bg-white rounded-2xl border border-gray-200 border-s-4 border-s-primary shadow-sm hover:shadow-lg transition-shadow p-5 md:p-6 flex items-center gap-4 md:gap-5">
+        ${avatar(m, 'w-24 h-24 md:w-28 md:h-28', '', 'border-2 border-gray-200 shadow-sm')}
         <div class="min-w-0 flex-1 text-start">
           ${role ? `<span class="inline-block bg-primary/10 text-primary border border-primary/20 font-black text-xs md:text-sm tracking-wide px-4 py-1 rounded-full mb-3">${esc(role)}</span>` : ''}
-          <h4 class="text-xl md:text-2xl font-black text-primary leading-snug">${esc(personName(m))}</h4>
-          ${inst ? `<p class="text-blue-600 font-bold mt-2 leading-relaxed">${esc(inst)}</p>` : ''}</div></div>`;
+          <h4 class="text-base md:text-lg xl:text-xl font-black text-primary leading-snug">${esc(personName(m))}</h4>
+          ${inst ? `<p class="text-blue-600 font-bold text-sm md:text-base mt-2 leading-relaxed">${esc(inst)}</p>` : ''}</div></div>`;
     }).join('')}</div>` : `<div class="text-gray-400 font-bold py-5">${L('لا يوجد أعضاء مضافين حالياً.', 'No members added yet.')}</div>`;
 
     const grid = (type, color, id) => {
