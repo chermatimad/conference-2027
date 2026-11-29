@@ -101,6 +101,7 @@
   const STAT_BG = ['bg-[#f0f2fb] border-blue-50', 'bg-[#f0f2fb] border-blue-50', 'bg-[#f0fbfb] border-cyan-50', 'bg-[#eaf1fb] border-blue-100', 'bg-[#bbedef] border-cyan-100', 'bg-[#f0f2fb] border-blue-50'];
   const COM_COLOR = {
     accent: {bar: 'bg-accent', text: 'text-accent', soft: 'bg-accent/10', ring: 'border-accent/20', star: 'text-accent/5', border: 'border-accent/50', side: 'border-s-accent', grad: 'from-accent/20 via-accent/5'},
+    navy: {bar: 'bg-primary', text: 'text-primary', soft: 'bg-primary/10', ring: 'border-primary/20', star: 'text-primary/5', border: 'border-primary/50', side: 'border-s-primary', grad: 'from-primary/20 via-primary/5'},
     mid: {bar: 'bg-blue-700', text: 'text-blue-700', soft: 'bg-blue-700/10', ring: 'border-blue-700/20', star: 'text-blue-700/5', border: 'border-blue-700/50', side: 'border-s-blue-700', grad: 'from-blue-700/20 via-blue-700/5'},
     blue: {bar: 'bg-blue-500', text: 'text-blue-500', soft: 'bg-blue-500/10', ring: 'border-blue-500/20', star: 'text-blue-500/5', border: 'border-blue-500/50', side: 'border-s-blue-500', grad: 'from-blue-500/20 via-blue-500/5'},
   };
@@ -606,7 +607,7 @@
           ${avatar(pres, 'w-28 h-28 md:w-32 md:h-32', '', 'border-2 border-gray-200 shadow-sm')}
           <div class="min-w-0 flex-1 text-start">${role ? `<span class="inline-block ${c.soft} ${c.text} border ${c.ring} font-black text-xs md:text-sm tracking-wide px-4 py-1 rounded-full mb-3">${esc(role)}</span>` : ''}
             <h4 class="text-xl md:text-2xl font-black text-primary leading-snug">${esc(personName(pres))}</h4>
-            ${inst ? `<p class="${c.text} font-bold mt-2 leading-relaxed">${esc(inst)}</p>` : ''}</div></div></div>`;
+            ${inst ? `<p class="text-blue-600 font-bold mt-2 leading-relaxed">${esc(inst)}</p>` : ''}</div></div></div>`;
       })() : '';
       box.innerHTML = search + presHtml + others.map((m) => {
         const inst = t(m, 'institution'), role = t(m, 'role') || defRole;
@@ -618,8 +619,8 @@
             ${inst ? `<span class="text-xs text-gray-500 font-bold block mt-1">${esc(inst)}</span>` : ''}</div></div>`;
       }).join('') + `<div data-com-empty class="hidden col-span-full text-center text-gray-400 font-bold py-8">${L('لا توجد نتائج مطابقة.', 'No matching members.')}</div>`;
     };
-    grid('scientific', 'mid', 'scientific-members');
-    grid('organizing', 'blue', 'organizing-members');
+    grid('scientific', 'navy', 'scientific-members');
+    grid('organizing', 'navy', 'organizing-members');
   }
 
   // ---------- المتحدثون ----------
