@@ -101,7 +101,7 @@
   const STAT_BG = ['bg-[#f0f2fb] border-blue-50', 'bg-[#f0f2fb] border-blue-50', 'bg-[#f0fbfb] border-cyan-50', 'bg-[#eaf1fb] border-blue-100', 'bg-[#bbedef] border-cyan-100', 'bg-[#f0f2fb] border-blue-50'];
   const COM_COLOR = {
     accent: {bar: 'bg-accent', text: 'text-accent', soft: 'bg-accent/10', ring: 'border-accent/20', star: 'text-accent/5', border: 'border-accent/50', grad: 'from-accent/20 via-accent/5'},
-    green: {bar: 'bg-secondary', text: 'text-secondary', soft: 'bg-secondary/10', ring: 'border-secondary/20', star: 'text-secondary/5', border: 'border-secondary/50', grad: 'from-secondary/20 via-secondary/5'},
+    wine: {bar: 'bg-rose-700', text: 'text-rose-700', soft: 'bg-rose-700/10', ring: 'border-rose-700/20', star: 'text-rose-700/5', border: 'border-rose-700/50', grad: 'from-rose-700/20 via-rose-700/5'},
     blue: {bar: 'bg-blue-500', text: 'text-blue-500', soft: 'bg-blue-500/10', ring: 'border-blue-500/20', star: 'text-blue-500/5', border: 'border-blue-500/50', grad: 'from-blue-500/20 via-blue-500/5'},
   };
   const SOCIAL = [
@@ -621,7 +621,7 @@
             ${inst ? `<span class="text-xs text-gray-500 font-bold block mt-1">${esc(inst)}</span>` : ''}</div></div>`;
       }).join('') + `<div data-com-empty class="hidden col-span-full text-center text-gray-400 font-bold py-8">${L('لا توجد نتائج مطابقة.', 'No matching members.')}</div>`;
     };
-    grid('scientific', 'green', 'scientific-members');
+    grid('scientific', 'wine', 'scientific-members');
     grid('organizing', 'blue', 'organizing-members');
   }
 
