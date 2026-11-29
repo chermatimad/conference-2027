@@ -29,12 +29,20 @@ for (const [type, docs] of [['track', trackDocs()], ['importantDate', dateDocs()
 }
 
 // اللجان
-const existing = await c.fetch('*[_type=="committee"]{_id,name_ar,committeeType}')
+// أسماء مختصرة تعني الشخص نفسه: تُدمج في بطاقة واحدة بالاسم الرسمي الكامل (وتُنقل الصورة إن وُجدت)
+const ALIASES = {[norm('د. أميمة حورية ملاك بطوش')]: [norm('د. أميمة بطوش'), norm('أميمة بطوش')]}
+const existing = await c.fetch('*[_type=="committee" && !(_id in path("drafts.**"))]{_id,name_ar,committeeType,image}')
 const used = new Set()
 for (const m of committeeList()) {
-  const hit = existing.find((e) => !used.has(e._id) && norm(e.name_ar) === norm(m.name_ar))
-  if (hit) { used.add(hit._id); await c.patch(hit._id).set(m).commit(); console.log('≈ updated', m.name_ar) }
-  else { await c.create({_type: 'committee', ...m}); console.log('+ created', m.name_ar) }
+  const key = norm(m.name_ar), names = [key, ...(ALIASES[key] || [])]
+  const cands = existing.filter((e) => !used.has(e._id) && names.includes(norm(e.name_ar)))
+    .sort((x, y) => (norm(y.name_ar) === key) - (norm(x.name_ar) === key) || !!y.image - !!x.image)
+  if (cands.length) {
+    const [keep, ...dups] = cands; used.add(keep._id)
+    const img = keep.image || dups.find((d) => d.image)?.image
+    await c.patch(keep._id).set({...m, ...(img ? {image: img} : {})}).commit(); console.log('≈ updated', m.name_ar)
+    for (const d of dups) { used.add(d._id); await c.delete(d._id).catch(() => {}); await c.delete('drafts.' + d._id).catch(() => {}); console.log('🗑 duplicate merged:', d.name_ar) }
+  } else { await c.create({_type: 'committee', ...m}); console.log('+ created', m.name_ar) }
 }
 const extras = existing.filter((e) => !used.has(e._id))
 if (extras.length) { console.log('\n⚠ أعضاء في Sanity غير واردين في الملفات المعتمدة (لم يُحذفوا، احذفهم من Studio إن لزم):'); extras.forEach((e) => console.log('  -', e._id, e.committeeType, e.name_ar)) }
