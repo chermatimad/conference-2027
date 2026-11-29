@@ -581,15 +581,14 @@
     // اللجنة العليا: بطاقات كبيرة بارزة
     const hi = all.filter((c) => c.committeeType === 'high'), hc = byId('high-members');
     cnt('high', hi.length);
-    if (hc) hc.innerHTML = hi.length ? `<div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">${hi.map((m) => {
+    if (hc) hc.innerHTML = hi.length ? `<div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-6xl mx-auto items-stretch">${hi.map((m) => {
       const inst = t(m, 'institution'), role = t(m, 'role');
-      return `<div class="rise group relative bg-gradient-to-b from-primary/10 to-white rounded-3xl border border-primary/25 shadow-xl p-8 pt-10 text-center overflow-hidden hover:-translate-y-1 hover:shadow-2xl transition-all duration-300">
-        <div class="absolute top-0 inset-x-0 h-1.5 bg-primary"></div>
-        <i class="ico-decor fas fa-star absolute -bottom-6 rtl:-left-6 ltr:-right-6 text-primary/5 text-[9rem] rotate-12" aria-hidden="true"></i>
-        ${avatarHalo(m, 'w-36 h-36', 'border-4 border-white shadow-lg', '-inset-2 rounded-full bg-primary/15 group-hover:bg-primary/25 transition', 'mb-5')}
-        ${role ? `<div><span class="inline-block bg-primary text-white font-black px-4 py-1.5 rounded-full text-sm">${esc(role)}</span></div>` : ''}
-        <h4 class="text-xl md:text-2xl font-black text-primary mt-3 mb-2 leading-snug relative">${esc(personName(m))}</h4>
-        ${inst ? `<p class="text-gray-500 text-sm font-bold relative"><i class="fas fa-university text-gray-300" aria-hidden="true"></i> ${esc(inst)}</p>` : ''}</div>`;
+      return `<div class="rise bg-white rounded-2xl border border-gray-200 border-s-4 border-s-primary shadow-sm hover:shadow-lg transition-shadow p-6 md:p-8 flex items-center gap-6">
+        ${avatar(m, 'w-28 h-28 md:w-32 md:h-32', '', 'border-2 border-gray-200 shadow-sm')}
+        <div class="min-w-0 flex-1 text-start">
+          ${role ? `<span class="inline-block bg-primary/10 text-primary border border-primary/20 font-black text-xs md:text-sm tracking-wide px-4 py-1 rounded-full mb-3">${esc(role)}</span>` : ''}
+          <h4 class="text-xl md:text-2xl font-black text-primary leading-snug">${esc(personName(m))}</h4>
+          ${inst ? `<p class="text-blue-600 font-bold mt-2 leading-relaxed">${esc(inst)}</p>` : ''}</div></div>`;
     }).join('')}</div>` : `<div class="text-gray-400 font-bold py-5">${L('لا يوجد أعضاء مضافين حالياً.', 'No members added yet.')}</div>`;
 
     const grid = (type, color, id) => {
