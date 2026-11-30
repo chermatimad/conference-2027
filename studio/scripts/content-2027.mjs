@@ -155,7 +155,7 @@ export const committees = {
     {...m('الأستاذ الدكتور شوقي بورقبة', 'Prof. Dr. Chaouki Bourakba', ['عميد كلية العلوم الاقتصادية والتجارية وعلوم التسيير', 'Dean of the Faculty of Economics, Commerce, and Management Sciences']), role_ar: 'رئيس المؤتمر', role_en: 'Conference Chairman'},
   ],
   scientific: [
-    {...m('أ.د. زينب بوقاعة', 'Prof. Dr. Zineb Bougaa', S1), role_ar: 'رئيسة اللجنة العلمية', role_en: 'Chair of the Scientific Committee'},
+    {...m('أ.د. زينب بوقاعة', 'Prof. Dr. Zineb Bougaa', S1), role_ar: 'رئيسة اللجنة العلمية', role_en: 'Scientific Committee Chair'},
     m('أ.د. أحمد بلوافي', 'Prof. Dr. Ahmed Belouafi', ext.kau),
     m('أ.د. أرانكا إغناسياك-شولتس', 'Prof. Dr. Aranka Ignasiak-Szulc', ext.ncu),
     m('أ.د. إيمان بوشنقير', 'Prof. Dr. Imane Bouchenguir', ext.annaba),
@@ -185,7 +185,7 @@ export const committees = {
     m('د. هند زيتوني', 'Dr. Hind Zitouni', S1),
   ],
   organizing: [
-    {...m('د. أنيسة حرفوش', 'Dr. Anissa Harfouche', S1), role_ar: 'رئيسة اللجنة التنظيمية', role_en: 'Chair of the Organizing Committee'},
+    {...m('د. أنيسة حرفوش', 'Dr. Anissa Harfouche', S1), role_ar: 'رئيسة اللجنة التنظيمية', role_en: 'Organizing Committee Chair'},
     m('د. رفيق خلفي', 'Dr. Rafik Khelfi', S1),
     m('د. سعيدة خواثرة', 'Dr. Saida Khouatra', S1),
     m('د. عماد شرماط', 'Dr. Imad Chermat', S1),

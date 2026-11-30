@@ -4,7 +4,7 @@ module.exports = {
   theme: {
     extend: {
       colors: {primary: 'rgb(var(--c-primary) / <alpha-value>)', secondary: 'rgb(var(--c-secondary) / <alpha-value>)', accent: 'rgb(var(--c-accent) / <alpha-value>)', lightBlue: 'rgb(var(--c-lightBlue) / <alpha-value>)', bgLight: 'rgb(var(--c-bgLight) / <alpha-value>)'},
-      fontFamily: {cairo: ['Almarai', 'Cairo', 'sans-serif'], poppins: ['Poppins', 'sans-serif']},
+      fontFamily: {cairo: ['Tajawal', 'Cairo', 'sans-serif'], poppins: ['Poppins', 'sans-serif']},
       animation: {
         'gradient-x': 'gradient-x 15s ease infinite',
         float: 'float 6s ease-in-out infinite',
