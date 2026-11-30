@@ -101,7 +101,7 @@
   const STAT_BG = ['bg-[#f0f2fb] border-blue-50', 'bg-[#f0f2fb] border-blue-50', 'bg-[#f0fbfb] border-cyan-50', 'bg-[#eaf1fb] border-blue-100', 'bg-[#bbedef] border-cyan-100', 'bg-[#f0f2fb] border-blue-50'];
   const COM_COLOR = {
     accent: {bar: 'bg-accent', text: 'text-accent', soft: 'bg-accent/10', ring: 'border-accent/20', star: 'text-accent/5', border: 'border-accent/50', side: 'border-s-accent', grad: 'from-accent/20 via-accent/5'},
-    navy: {bar: 'bg-primary', text: 'text-primary', soft: 'bg-primary/10', ring: 'border-primary/20', star: 'text-primary/5', border: 'border-primary/50', side: 'border-s-primary', grad: 'from-primary/20 via-primary/5'},
+    navy: {bar: 'bg-blue-900', text: 'text-blue-900', soft: 'bg-blue-900/10', ring: 'border-blue-900/20', star: 'text-blue-900/5', border: 'border-blue-900/50', side: 'border-s-blue-900', grad: 'from-blue-900/20 via-blue-900/5'},
     mid: {bar: 'bg-blue-700', text: 'text-blue-700', soft: 'bg-blue-700/10', ring: 'border-blue-700/20', star: 'text-blue-700/5', border: 'border-blue-700/50', side: 'border-s-blue-700', grad: 'from-blue-700/20 via-blue-700/5'},
     blue: {bar: 'bg-blue-500', text: 'text-blue-500', soft: 'bg-blue-500/10', ring: 'border-blue-500/20', star: 'text-blue-500/5', border: 'border-blue-500/50', side: 'border-s-blue-500', grad: 'from-blue-500/20 via-blue-500/5'},
   };
@@ -582,14 +582,14 @@
     // اللجنة العليا: بطاقات كبيرة بارزة
     const hi = all.filter((c) => c.committeeType === 'high'), hc = byId('high-members');
     cnt('high', hi.length);
-    if (hc) hc.innerHTML = hi.length ? `<div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-7xl mx-auto items-stretch">${hi.map((m) => {
+    if (hc) hc.innerHTML = hi.length ? `<div class="grid grid-cols-1 gap-5 max-w-4xl mx-auto">${hi.map((m) => {
       const inst = t(m, 'institution'), role = t(m, 'role');
-      return `<div class="rise bg-white rounded-2xl border border-gray-200 border-s-4 border-s-primary shadow-sm hover:shadow-lg transition-shadow p-5 md:p-6 flex items-center gap-4 md:gap-5">
-        ${avatar(m, 'w-24 h-24 md:w-28 md:h-28', '', 'border-2 border-gray-200 shadow-sm')}
+      return `<div class="rise bg-white rounded-2xl border border-gray-200 border-s-4 border-s-blue-900 shadow-sm hover:shadow-lg transition-shadow p-5 md:p-6 flex items-center gap-4 md:gap-5">
+        ${avatar(m, 'w-24 h-24 md:w-28 md:h-28 shrink-0', '', 'border-2 border-gray-200 shadow-sm')}
         <div class="min-w-0 flex-1 text-start">
-          ${role ? `<span class="inline-block bg-primary/10 text-primary border border-primary/20 font-black text-xs md:text-sm tracking-wide px-4 py-1 rounded-full mb-3">${esc(role)}</span>` : ''}
-          <h4 class="text-base md:text-lg xl:text-xl font-black text-primary leading-snug">${esc(personName(m))}</h4>
-          ${inst ? `<p class="text-blue-600 font-bold text-sm md:text-base mt-2 leading-relaxed">${esc(inst)}</p>` : ''}</div></div>`;
+          ${role ? `<span class="inline-block bg-blue-900/10 text-blue-900 border border-blue-900/20 font-black text-xs md:text-sm tracking-wide px-4 py-1 rounded-full mb-3">${esc(role)}</span>` : ''}
+          <h4 class="text-lg md:text-xl font-black text-primary leading-snug md:whitespace-nowrap">${esc(personName(m))}</h4>
+          ${inst ? `<p class="text-blue-600 font-bold text-sm md:text-base mt-2 leading-relaxed md:whitespace-nowrap">${esc(inst)}</p>` : ''}</div></div>`;
     }).join('')}</div>` : `<div class="text-gray-400 font-bold py-5">${L('لا يوجد أعضاء مضافين حالياً.', 'No members added yet.')}</div>`;
 
     const grid = (type, color, id) => {
@@ -603,11 +603,11 @@
       // بطاقة الرئيس: أكبر وأبرز من باقي الأعضاء
       const presHtml = pres ? (() => {
         const inst = t(pres, 'institution'), role = t(pres, 'role');
-        return `<div class="col-span-full mb-6"><div class="rise bg-white rounded-2xl border border-gray-200 border-s-4 ${c.side} shadow-sm hover:shadow-lg transition-shadow p-6 md:p-8 flex items-center gap-6 max-w-3xl mx-auto">
+        return `<div class="col-span-full mb-6"><div class="rise bg-white rounded-2xl border border-gray-200 border-s-4 ${c.side} shadow-sm hover:shadow-lg transition-shadow p-6 md:p-8 flex items-center gap-4 md:gap-5 max-w-4xl mx-auto">
           ${avatar(pres, 'w-28 h-28 md:w-32 md:h-32', '', 'border-2 border-gray-200 shadow-sm')}
           <div class="min-w-0 flex-1 text-start">${role ? `<span class="inline-block ${c.soft} ${c.text} border ${c.ring} font-black text-xs md:text-sm tracking-wide px-4 py-1 rounded-full mb-3">${esc(role)}</span>` : ''}
-            <h4 class="text-xl md:text-2xl font-black text-primary leading-snug">${esc(personName(pres))}</h4>
-            ${inst ? `<p class="text-blue-600 font-bold mt-2 leading-relaxed">${esc(inst)}</p>` : ''}</div></div></div>`;
+            <h4 class="text-lg md:text-xl font-black text-primary leading-snug md:whitespace-nowrap">${esc(personName(pres))}</h4>
+            ${inst ? `<p class="text-blue-600 font-bold text-sm md:text-base mt-2 leading-relaxed md:whitespace-nowrap">${esc(inst)}</p>` : ''}</div></div></div>`;
       })() : '';
       box.innerHTML = search + presHtml + others.map((m) => {
         const inst = t(m, 'institution'), role = t(m, 'role') || defRole;
@@ -968,9 +968,9 @@
 
   function switchComTab(name) {
     $$('.com-content').forEach((el) => el.classList.add('hidden'));
-    $$('.com-tab').forEach((b) => { b.classList.remove('bg-primary', 'text-white', 'shadow-md'); b.classList.add('text-gray-500', 'bg-white', 'shadow-sm'); b.setAttribute('aria-selected', 'false'); });
+    $$('.com-tab').forEach((b) => { b.classList.remove('bg-blue-900', 'text-white', 'shadow-md'); b.classList.add('text-gray-500', 'bg-white', 'shadow-sm'); b.setAttribute('aria-selected', 'false'); });
     const c = byId('com-' + name); if (c) c.classList.remove('hidden');
-    const b = byId('btn-com-' + name); if (b) { b.classList.remove('text-gray-500', 'bg-white', 'shadow-sm'); b.classList.add('bg-primary', 'text-white', 'shadow-md'); b.setAttribute('aria-selected', 'true'); }
+    const b = byId('btn-com-' + name); if (b) { b.classList.remove('text-gray-500', 'bg-white', 'shadow-sm'); b.classList.add('bg-blue-900', 'text-white', 'shadow-md'); b.setAttribute('aria-selected', 'true'); }
   }
   function switchProgramTab(i) {
     progTab = Number(i) || 0;
